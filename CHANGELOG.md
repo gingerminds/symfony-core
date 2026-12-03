@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Requires Symfony 8.2. `InvalidCsrfTokenListener` handles the new 403
+  `Security\Http\Exception\InvalidCsrfTokenException` thrown by `#[IsCsrfTokenValid]`; a JSON
+  request with an invalid token now gets a 403 instead of a redirection to the login page.
 - Admin headings: the page title is an `<h1 class="h4">` and the card titles `<h2 class="card-title h5">`
   (were `<h4>` / `<h5>`), same look; a project override of these templates or of
   `.page-title-box h4` may need the new elements.

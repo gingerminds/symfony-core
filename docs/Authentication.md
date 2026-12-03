@@ -167,7 +167,9 @@ Every error has the same shape, `{"message": "..."}`, translated in the `securit
 (`translations/security.{fr,en}.yaml`, keys `security.api.*`). Invalid/expired tokens are
 answered by `gingerminds_core.security.api_failure_handler` (401 + `WWW-Authenticate`),
 declared as `failure_handler` of the `access_token` authenticator (see
-[Installation](Installation.md#3-security)). To answer in the client's language, let Symfony
+[Installation](Installation.md#3-security)). A protected resource requested without any token
+is answered by Symfony's own `access_token` entry point: 401, `WWW-Authenticate: Bearer` (no
+error code, RFC 6750 §3) and a text/plain body; clients rely on the status and the header. To answer in the client's language, let Symfony
 read `Accept-Language`:
 
 ```yaml
