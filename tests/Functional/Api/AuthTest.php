@@ -74,8 +74,10 @@ final class AuthTest extends ApiTestCase
 
     public function testApiRequiresAToken(): void
     {
+        // Symfony's access_token entry point: a challenge without error code (RFC 6750 §3).
         $this->api('GET', '/api/users');
         $this->assertStatus(401);
+        self::assertSame('Bearer', $this->client->getResponse()->headers->get('WWW-Authenticate'));
 
         $this->api('GET', '/api/users', 'gm_invalid');
         $this->assertStatus(401);
