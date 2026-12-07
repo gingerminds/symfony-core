@@ -274,9 +274,9 @@ final class AdminTest extends ApiTestCase
         $this->client->request('POST', $deleteUrl, ['_token' => 'invalid'], server: ['HTTP_REFERER' => 'https://evil.example.com/']);
         self::assertResponseRedirects('/admin/roles', 303);
 
-        // A JSON request keeps the firewall's handling.
+        // A JSON request keeps Symfony's 403 (no login redirection since 8.2: the caller is identified).
         $this->client->request('POST', $deleteUrl, ['_token' => 'invalid'], server: ['HTTP_ACCEPT' => 'application/json']);
-        self::assertResponseRedirects('/admin/login');
+        self::assertResponseStatusCodeSame(403);
 
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->clear();

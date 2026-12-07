@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
+use Symfony\Component\Security\Http\Exception\InvalidCsrfTokenException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -20,11 +20,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * `flash.invalid_csrf` flash and a redirection to the page he came from (a referer of the same
  * host), or else to the resource list.
  *
- * The token check throws an InvalidCsrfTokenException, an AuthenticationException that the
- * firewall's ExceptionListener (`kernel.exception`, priority 1) would turn into a redirection to
- * the login page, logging nobody out but losing the page. This listener runs before it (priority
- * 2) and only for the HTML (or Turbo Stream) requests of a resource route (`_resource` default):
- * the API and JSON requests keep the firewall's handling.
+ * Since Symfony 8.2 the token check throws a 403 Security\Http InvalidCsrfTokenException (an
+ * HttpException, no longer the Security\Core AuthenticationException that the firewall turned into
+ * a redirection to the login page), which would end on the 403 error page and lose the page. This
+ * listener answers it first, and only for the HTML (or Turbo Stream) requests of a resource route
+ * (`_resource` default): the API and JSON requests keep the 403.
  */
 final readonly class InvalidCsrfTokenListener
 {

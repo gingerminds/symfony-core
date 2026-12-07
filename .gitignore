@@ -8,5 +8,6 @@
 /tests/Application/public/assets/
 .DS_Store
 /tests/Application/config/reference.php
+/tests/Application/config/schema.json
 /.idea/
 /qa-reports/
