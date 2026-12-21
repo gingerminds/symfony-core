@@ -14,7 +14,6 @@ use Gingerminds\CoreBundle\DependencyInjection\Compiler\OverriddenEntityPass;
 use Gingerminds\CoreBundle\DependencyInjection\Compiler\RepositoryParameterExtensionPass;
 use Gingerminds\CoreBundle\DependencyInjection\Compiler\ResourceRegistryPass;
 use Gingerminds\CoreBundle\Doctrine\Type\UtcDateTimeImmutableType;
-use Gingerminds\CoreBundle\Doctrine\Type\UtcDateTimeType;
 use Gingerminds\CoreBundle\Entity\Permission\Permission;
 use Gingerminds\CoreBundle\Entity\Permission\PermissionInterface;
 use Gingerminds\CoreBundle\Entity\Role\Role;
@@ -188,9 +187,9 @@ final class GingermindsCoreBundle extends AbstractResourceBundle
 
         $builder->prependExtensionConfig('doctrine', [
             'dbal' => [
-                // Dates are written and read in UTC whatever the timezone of the instance.
+                // Dates are written and read in UTC whatever the timezone of the instance. The mutable
+                // `datetime` type (deprecated since DBAL 4.6) is left as is: map dates as `\DateTimeImmutable`.
                 'types' => [
-                    Types::DATETIME_MUTABLE => UtcDateTimeType::class,
                     Types::DATETIME_IMMUTABLE => UtcDateTimeImmutableType::class,
                 ],
             ],

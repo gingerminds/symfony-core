@@ -81,8 +81,10 @@ For anything else (another route, a query string...), override
 Every date of the system is UTC; only what a user types or reads uses `display_timezone`
 (default `Europe/Paris`, `'%env(APP_DISPLAY_TIMEZONE)%'` works):
 
-- storage: the `datetime` and `datetime_immutable` Doctrine types are replaced by UTC ones
-  (written in UTC whatever the timezone of the instance, hydrated as UTC);
+- storage: the `datetime_immutable` Doctrine type is replaced by a UTC one (written in UTC
+  whatever the timezone of the instance, hydrated as UTC). Map your dates as `\DateTimeImmutable`
+  (`Types::DATETIME_IMMUTABLE`): the mutable `datetime` type, deprecated since DBAL 4.6, is not
+  converted;
 - API output: the serializer writes every date in UTC (prepended
   `framework.serializer.default_context.datetime_timezone`);
 - the bundle does not change the PHP default timezone (`new \DateTimeImmutable()`, logs): set

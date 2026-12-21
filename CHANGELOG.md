@@ -271,6 +271,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- **BC break** `UtcDateTimeType`: the mutable `datetime` Doctrine type (deprecated since DBAL 4.6,
+  `DateTimeType`) is no longer overridden, so a `\DateTime` property is no longer converted to
+  UTC. Map dates as `\DateTimeImmutable` (`Types::DATETIME_IMMUTABLE`), still written and read
+  in UTC by `UtcDateTimeImmutableType`.
 - **BC break** `RepositoryInterface::getEntityClass()`: Doctrine's `getClassName()` instead.
 - **BC break** `MenuItem`'s `priority` argument (deprecated since 1.5): `weight` (ascending).
 - **BC break** `UserType::contributorChoices()` (deprecated) and the `UserType` / `ProfileType`
